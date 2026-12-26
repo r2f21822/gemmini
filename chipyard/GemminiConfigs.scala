@@ -14,6 +14,16 @@ class GemminiRocketConfig extends Config(
   new chipyard.config.AbstractConfig)
 // DOC include end: GemminiRocketConfig
 
+// Projeto i-SiLU: o mesmo GemminiRocketConfig, com o circuito de normalizacoes (i-GELU) ligado.
+// O cabecalho vai para gemmini_params_norm.h, para nao sobrescrever o gemmini_params.h do software.
+class GemminiNormRocketConfig extends Config(
+  new gemmini.DefaultGemminiConfig(gemmini.GemminiConfigs.defaultConfig.copy(
+    has_normalizations = true,
+    headerFileName = "gemmini_params_norm.h")) ++
+  new freechips.rocketchip.rocket.WithNHugeCores(1) ++
+  new chipyard.config.WithSystemBusWidth(128) ++
+  new chipyard.config.AbstractConfig)
+
 class FPGemminiRocketConfig extends Config(
   new gemmini.GemminiFP32DefaultConfig ++                         // use FP32Gemmini systolic array GEMM accelerator
   new freechips.rocketchip.rocket.WithNHugeCores(1) ++
